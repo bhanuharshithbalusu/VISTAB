@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedStrip AI — Intelligent Medicine Identification</title>
+    <meta name="description" content="AI-powered medicine identification from damaged blister strips using OCR and NLP">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css?v=6">
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="app-header">
+        <div class="header-content">
+            <div class="logo-group">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect x="2" y="6" width="28" height="20" rx="4" stroke="url(#grad1)" stroke-width="2"/>
+                        <circle cx="10" cy="16" r="3" fill="url(#grad1)" opacity="0.7"/>
+                        <circle cx="22" cy="16" r="3" fill="url(#grad1)" opacity="0.7"/>
+                        <circle cx="16" cy="16" r="3" fill="url(#grad1)"/>
+                        <line x1="6" y1="6" x2="6" y2="26" stroke="url(#grad1)" stroke-width="1" stroke-dasharray="2 2" opacity="0.5"/>
+                        <line x1="16" y1="6" x2="16" y2="26" stroke="url(#grad1)" stroke-width="1" stroke-dasharray="2 2" opacity="0.3"/>
+                        <line x1="26" y1="6" x2="26" y2="26" stroke="url(#grad1)" stroke-width="1" stroke-dasharray="2 2" opacity="0.5"/>
+                        <defs>
+                            <linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32">
+                                <stop offset="0%" stop-color="#6366f1"/>
+                                <stop offset="100%" stop-color="#06b6d4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="logo-text">MedStrip <span class="logo-highlight">AI</span></h1>
+                    <p class="logo-tagline">Intelligent Medicine Identification</p>
+                </div>
+            </div>
+            <div class="header-badge" id="header-engine-badge">
+                <span class="badge-dot"></span>
+                <span id="header-engine-label">EasyOCR Engine</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app-main">
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-content">
+                <h2 class="hero-title">
+                    Extract Medicine Info from
+                    <span class="gradient-text">Damaged Strips</span>
+                </h2>
+                <p class="hero-subtitle">
+                    Upload a photo of a medical blister strip — even if it's partially damaged, 
+                    cut, or faded. Our AI-powered OCR will detect and extract the text.
+                </p>
+            </div>
+        </section>
+
+        <!-- Engine Selector + AI Enhance -->
+        <section class="engine-selector-section" id="engine-selector-section">
+            <div class="engine-selector-card">
+
+                <!-- Engine picker -->
+                <p class="engine-label" style="margin-bottom:0.75rem;">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" style="color:var(--accent-cyan)"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+                    OCR Engine
+                </p>
+                <div class="ocr-engine-picker" id="ocr-engine-picker">
+                    <button class="engine-option active" id="engine-opt-easyocr" data-engine="easyocr">
+                        <span class="engine-option-icon">⚡</span>
+                        <span class="engine-option-name">EasyOCR</span>
+                        <span class="engine-option-desc">Fast · CPU · Lightweight</span>
+                    </button>
+                    <button class="engine-option" id="engine-opt-surya" data-engine="surya">
+                        <span class="engine-option-icon">🔬</span>
+                        <span class="engine-option-name">Surya OCR</span>
+                        <span class="engine-option-desc">Accurate · Layout-aware · Slower</span>
+                    </button>
+                </div>
+
+                <!-- AI Enhance toggle (only relevant for EasyOCR) -->
+                <div class="ai-enhance-toggle" id="ai-enhance-row" style="margin-top:0.75rem;">
+                    <label class="ai-toggle-label" for="toggle-ai-enhance">
+                        <input type="checkbox" id="toggle-ai-enhance">
+                        <span class="ai-toggle-track">
+                            <span class="ai-toggle-thumb"></span>
+                        </span>
+                        <span class="ai-toggle-text">
+                            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+                            AI Enhance
+                            <span class="engine-badge" style="background:rgba(245,158,11,0.15);color:#f59e0b;">EDSR</span>
+                        </span>
+                    </label>
+                    <p class="ai-enhance-hint">Runs neural super-resolution before OCR. Slower but sharper.</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="upload-section">
+            <div class="upload-card" id="upload-card">
+                <div class="upload-zone" id="upload-zone">
+                    <div class="upload-icon-wrapper">
+                        <svg class="upload-icon" viewBox="0 0 64 64" fill="none">
+                            <rect x="8" y="16" width="48" height="32" rx="6" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+                            <path d="M32 28V44M32 28L26 34M32 28L38 34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="20" cy="36" r="4" fill="currentColor" opacity="0.2"/>
+                            <circle cx="44" cy="36" r="4" fill="currentColor" opacity="0.2"/>
+                        </svg>
+                    </div>
+                    <h3 class="upload-title">Drop your strip image here</h3>
+                    <p class="upload-hint">or click to browse files</p>
+                    <p class="upload-formats">Supports: PNG, JPG, JPEG, BMP, TIFF, WebP</p>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+
+                <!-- Image Preview -->
+                <div class="preview-container" id="preview-container" style="display:none;">
+                    <div class="preview-header">
+                        <span class="preview-label">📷 Uploaded Image</span>
+                        <button class="btn-clear" id="btn-clear" title="Remove image">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M4.646 4.646a.5.5 0 01.708 0L8 7.293l2.646-2.647a.5.5 0 01.708.708L8.707 8l2.647 2.646a.5.5 0 01-.708.708L8 8.707l-2.646 2.647a.5.5 0 01-.708-.708L7.293 8 4.646 5.354a.5.5 0 010-.708z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <img id="preview-image" class="preview-image" alt="Uploaded strip preview">
+                </div>
+
+                <!-- Extract Button -->
+                <button class="btn-extract" id="btn-extract" style="display:none;">
+                    <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                        <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>Extract Text</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <section class="loading-section" id="loading-section" style="display:none;">
+            <div class="loading-card">
+                <div class="loading-spinner">
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring spinner-ring-2"></div>
+                    <div class="spinner-icon">🔬</div>
+                </div>
+                <h3 class="loading-title">Analyzing Strip Image...</h3>
+                <div class="loading-steps" id="loading-steps">
+                    <div class="loading-step active" data-step="1">
+                        <span class="step-dot"></span>
+                        <span>Preprocessing image</span>
+                    </div>
+                    <div class="loading-step" data-step="2">
+                        <span class="step-dot"></span>
+                        <span>Detecting text regions</span>
+                    </div>
+                    <div class="loading-step" data-step="3">
+                        <span class="step-dot"></span>
+                        <span>Running OCR extraction</span>
+                    </div>
+                    <div class="loading-step" data-step="4">
+                        <span class="step-dot"></span>
+                        <span>Analyzing results</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="results-section" style="display:none;">
+            <!-- Stats Bar -->
+            <div class="stats-bar" id="stats-bar">
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-fragments">0</span>
+                    <span class="stat-label">Text Fragments</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-regions">0</span>
+                    <span class="stat-label">Text Regions</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-confidence">0%</span>
+                    <span class="stat-label">Avg Confidence</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-engine" style="font-size:0.75rem;">—</span>
+                    <span class="stat-label">OCR Engine</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-enhanced" style="font-size:0.85rem;">—</span>
+                    <span class="stat-label">AI Enhanced</span>
+                </div>
+            </div>
+
+            <!-- ★ Tablet Identification Result -->
+            <div class="result-card" id="result-tablet-card">
+                <div class="result-header">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="result-icon" style="color:var(--accent-cyan)">
+                            <path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 14a6 6 0 110-12 6 6 0 010 12zm-1-5h2v2H9v-2zm0-6h2v4H9V5z"/>
+                        </svg>
+                        Tablet Identification
+                    </h3>
+                    <span class="result-badge" id="match-count-badge">0 matches</span>
+                </div>
+                <div class="result-body" id="tablet-results-body">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- ★ AI Medicine Report (replaces Extracted Text & Raw OCR) -->
+            <div class="result-card" id="result-ai-report">
+                <div class="result-header">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="result-icon" style="color:var(--accent-amber)">
+                            <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                        </svg>
+                        AI Medicine Report
+                    </h3>
+                    <span class="result-badge" id="ai-report-badge" style="background:rgba(245,158,11,0.1);color:var(--accent-amber);border-color:rgba(245,158,11,0.3);">Powered by Groq</span>
+                </div>
+                <div class="result-body" id="ai-report-body">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- Processing Steps -->
+            <div class="result-card" id="result-steps-card">
+                <div class="result-header">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="result-icon">
+                            <path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z"/>
+                            <path fill-rule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm5 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        Processing Pipeline
+                    </h3>
+                    <p class="result-description">See how the image was processed at each step</p>
+                </div>
+                <div class="result-body">
+                    <div class="pipeline-tabs" id="pipeline-tabs">
+                        <button class="pipeline-tab active" data-step="original">Original</button>
+                        <button class="pipeline-tab" data-step="denoised">Denoised</button>
+                        <button class="pipeline-tab" data-step="normalized">Normalized</button>
+                        <button class="pipeline-tab" data-step="enhanced">Enhanced</button>
+                        <button class="pipeline-tab" data-step="sharpened">Sharpened</button>
+                        <button class="pipeline-tab" data-step="text_regions">Text Regions</button>
+                        <button class="pipeline-tab" data-step="final_annotated">OCR Result</button>
+                    </div>
+                    <div class="pipeline-image-container">
+                        <img id="pipeline-image" class="pipeline-image" alt="Processing step">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Try Again Button -->
+            <div class="try-again-wrapper">
+                <button class="btn-try-again" id="btn-try-again">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                    </svg>
+                    Analyze Another Strip
+                </button>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <section class="error-section" id="error-section" style="display:none;">
+            <div class="error-card">
+                <div class="error-icon">⚠️</div>
+                <h3 class="error-title">Extraction Failed</h3>
+                <p class="error-message" id="error-message"></p>
+                <button class="btn-try-again" id="btn-error-retry">Try Again</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="app-footer">
+        <div class="footer-content">
+            <p>MedStrip AI — AI-based Tablet Identification System using OCR</p>
+            <p class="footer-sub">Senior Design Project • 2026</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js?v=4"></script>
+</body>
+</html>
